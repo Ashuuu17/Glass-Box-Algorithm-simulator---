@@ -1,0 +1,249 @@
+/* ===============================
+   GLOBAL RESET & BASE
+   =============================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: radial-gradient(
+    circle at top,
+    #0f172a 0%,
+    #020617 60%
+  );
+  color: #e5e7eb;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ===============================
+   TYPOGRAPHY
+   =============================== */
+
+h1, h2, h3 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #f9fafb;
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  color: #cbd5f5;
+  font-size: 0.95rem;
+}
+
+/* ===============================
+   LAYOUT HELPERS
+   =============================== */
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.content {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+/* ===============================
+   PANELS & CARDS
+   =============================== */
+
+.panel,
+.narration,
+.grid {
+  background: linear-gradient(
+    180deg,
+    rgba(30, 41, 59, 0.85),
+    rgba(15, 23, 42, 0.85)
+  );
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+/* ===============================
+   BUTTONS
+   =============================== */
+
+button {
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #4f46e5, #4338ca);
+  color: white;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.35);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===============================
+   SELECT & INPUTS
+   =============================== */
+
+select {
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #020617;
+  color: #e5e7eb;
+  border: 1px solid #334155;
+  cursor: pointer;
+}
+
+select:focus {
+  outline: none;
+  border-color: #6366f1;
+}
+
+/* RANGE SLIDER */
+input[type="range"] {
+  accent-color: #6366f1;
+  cursor: pointer;
+}
+
+/* ===============================
+   GRID VISUAL ENHANCEMENT
+   =============================== */
+
+.grid {
+  box-shadow:
+    0 0 0 1px rgba(148, 163, 184, 0.1),
+    0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* ===============================
+   NARRATION PANEL
+   =============================== */
+
+.narration {
+  animation: fadeUp 0.3s ease;
+}
+
+.narration p {
+  margin-bottom: 6px;
+}
+
+/* ===============================
+   SUBTLE ANIMATIONS
+   =============================== */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===============================
+   SCROLLBAR (DESKTOP)
+   =============================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* ===============================
+   RESPONSIVE
+   =============================== */
+
+@media (max-width: 900px) {
+  .content {
+    flex-direction: column;
+  }
+}
+
+
+/* ===============================
+   MAIN LAYOUT REFINEMENT
+   =============================== */
+
+/* Wrapper that contains grid + narration */
+.simulator-layout {
+  display: flex;
+  justify-content: center;   /* center the whole block */
+  gap: 32px;                 /* space between grid & explanation */
+  margin-top: 32px;          /* space from control bar */
+  padding: 0 32px;
+}
+
+/* Center grid nicely */
+.grid-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+/* Add breathing room around grid */
+.grid {
+  margin-top: 8px;
+}
+
+/* Explanation box spacing */
+.narration {
+  margin-top: 8px;
+  max-width: 360px;
+}
+
+/* ===============================
+   CONTROL BAR SPACING
+   =============================== */
+
+.panel {
+  margin-bottom: 24px; /* space between buttons and grid */
+  padding: 14px 18px;
+}
